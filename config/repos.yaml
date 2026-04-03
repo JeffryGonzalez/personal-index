@@ -1,0 +1,11 @@
+nas_path: /mnt/course-repos/_github
+
+include_repos:
+  - stellar
+  - msw-lens
+  - jeffrygonzalez-dev-blog
+
+source_type_overrides:
+  jeffrygonzalez-dev-blog: personal_research
+  stellar: personal_research
+  msw-lens: personal_research

@@ -1,0 +1,21 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: personal-index-db
+    environment:
+      POSTGRES_USER: personalindex
+      POSTGRES_PASSWORD: personalindex
+      POSTGRES_DB: personalindex
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    ports:
+      - "5434:5432"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U personalindex"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
